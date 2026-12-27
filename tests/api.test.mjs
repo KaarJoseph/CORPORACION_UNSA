@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { usarBase } from '../servidor/db.mjs';
 import { crearBaseLocal } from '../servidor/base-local.mjs';
 import { manejar } from '../servidor/api.mjs';
+import { expedientes } from '../src/datos/expedientes.mjs';
 
 process.env.SESSION_SECRET = 'x'.repeat(40);
 process.env.ADMIN_CORREO = 'dueno@ejemplo.test';
@@ -93,4 +94,9 @@ test('avisa si la base responde o no', async () => {
   assert.equal((await llamar('GET', 'salud')).estado, 200);
   const registro = console.error; console.error = () => {}; usarBase({ q: async () => { throw new Error('sin base'); } });
   try { assert.equal((await llamar('GET', 'salud')).estado, 500); } finally { usarBase(base); console.error = registro; }
+});
+test('la lista de expedientes sin conexión coincide con la inicial de la base', async () => {
+  const nueva = await crearBaseLocal();
+  assert.deepEqual(expedientes, await nueva.q('SELECT categoria, titulo_es, titulo_en, detalle_es, detalle_en, archivo_id FROM documentos WHERE publico ORDER BY orden, id'));
+  await nueva.cerrar();
 });
