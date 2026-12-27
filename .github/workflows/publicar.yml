@@ -1,0 +1,45 @@
+# Cada cambio se prueba. Los de main, además, se empaquetan: el servidor detecta la versión nueva y se actualiza solo.
+# GitHub no tiene ninguna llave del servidor.
+name: Probar y publicar
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Construir y pasar las pruebas
+        run: docker build --build-arg SITIO=https://prueba.example -t unsa-web .
+      - name: Buscar fallos de seguridad en lo que se publica
+        run: docker run --rm -v "$PWD:/app:ro" -w /app node:24-alpine npm audit --omit=dev --audit-level=high
+
+  publicar:
+    needs: probar
+    # Se activa al definir la variable SITIO en GitHub (Settings → Secrets and variables → Actions → Variables).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITIO != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      SITIO: ${{ vars.SITIO }}
+      CLAVE_PAQUETES: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Empaquetar y publicar
+        run: |
+          imagen="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker build --build-arg SITIO="$SITIO" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$imagen:$GITHUB_SHA" -t "$imagen:produccion" .
+          echo "$CLAVE_PAQUETES" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$imagen:$GITHUB_SHA"
+          docker push "$imagen:produccion"

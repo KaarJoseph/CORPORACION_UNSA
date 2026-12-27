@@ -1,0 +1,6 @@
+# Los scripts del servidor deben conservar el salto de línea de Linux.
+*.sh text eol=lf
+*.caddy text eol=lf
+Caddyfile text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf

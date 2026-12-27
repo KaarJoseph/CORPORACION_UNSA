@@ -1,4 +1,4 @@
-// Capa mínima sobre Postgres. En producción usa DATABASE_URL (Neon);
+// Capa mínima sobre Postgres. En producción usa DATABASE_URL;
 // en local y en las pruebas se inyecta PGlite con `usarBase()`.
 let base;
 
@@ -8,8 +8,9 @@ export async function crearPool() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('Falta la variable DATABASE_URL.');
   const { default: pg } = await import('pg');
-  const local = ['localhost', '127.0.0.1'].includes(new URL(url).hostname);
-  const pool = new pg.Pool({ ssl: !local, connectionString: url, max: 3, connectionTimeoutMillis: 10000 });
+  // Con Docker la base está en una red privada del mismo servidor y se indica DATABASE_SSL=no. Fuera de ahí, siempre cifrado.
+  const cifrar = process.env.DATABASE_SSL !== 'no' && !['localhost', '127.0.0.1'].includes(new URL(url).hostname);
+  const pool = new pg.Pool({ ssl: cifrar, connectionString: url, max: Number(process.env.DATABASE_MAX || 3), connectionTimeoutMillis: 10000, statement_timeout: 15000 });
   // La base se duerme tras unos minutos sin uso y corta las conexiones inactivas: sin esto, la función se caería.
   pool.on('error', (e) => console.error('Conexión inactiva cerrada:', e.message));
   return pool;

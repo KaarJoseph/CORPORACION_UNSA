@@ -1,0 +1,80 @@
+# UNSA en el servidor. Vive en /opt/unsa y no comparte base, claves ni red interna con otros proyectos.
+name: unsa
+
+x-comun: &comun
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  # El nombre lleva "unsa" a propósito: en la red compartida, otro proyecto puede tener un "web".
+  unsa-web:
+    <<: *comun
+    image: ${IMAGEN}
+    environment:
+      DATABASE_URL: postgresql://unsa_web:${CLAVE_WEB}@db:5432/unsa
+      DATABASE_SSL: "no"
+      DATABASE_MAX: "10"
+      SESSION_SECRET: ${SESSION_SECRET}
+      TZ: America/Guayaquil
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [datos, puerta]
+    tmpfs: ["/tmp:size=16m,noexec,nosuid"]
+    mem_limit: 384m
+    cpus: 1
+    pids_limit: 100
+    stop_grace_period: 12s
+
+  # Aplica los cambios de tablas. Lo ejecuta desplegar.sh antes de encender una versión nueva.
+  migrar:
+    <<: *comun
+    restart: "no"
+    profiles: [tareas]
+    image: ${IMAGEN}
+    command: ["node", "scripts/migrar.mjs"]
+    healthcheck: { disable: true }
+    environment:
+      DATABASE_URL: postgresql://unsa_dueno:${CLAVE_DUENO}@db:5432/unsa
+      DATABASE_SSL: "no"
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [datos]
+    mem_limit: 256m
+
+  # Sin puertos abiertos y en una red sin salida a internet: solo la web de UNSA llega a la base.
+  db:
+    <<: *comun
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    environment:
+      POSTGRES_PASSWORD: ${CLAVE_POSTGRES}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      CLAVE_DUENO: ${CLAVE_DUENO}
+      CLAVE_WEB: ${CLAVE_WEB}
+      TZ: America/Guayaquil
+    volumes:
+      - db_datos:/var/lib/postgresql/data
+      - ./base:/docker-entrypoint-initdb.d:ro
+    networks: [datos]
+    tmpfs: ["/tmp:size=64m", "/var/run/postgresql:size=1m"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d unsa"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 384m
+    pids_limit: 100
+    shm_size: 128m
+    stop_grace_period: 30s
+
+networks:
+  datos: { internal: true }
+  puerta: { external: true }
+
+volumes:
+  db_datos:

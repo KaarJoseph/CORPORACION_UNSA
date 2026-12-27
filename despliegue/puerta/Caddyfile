@@ -1,0 +1,11 @@
+{
+	servers {
+		max_header_size 16KB
+		timeouts {
+			read_header 10s
+			read_body 2m
+			idle 2m
+		}
+	}
+}
+import sitios/*.caddy

@@ -27,10 +27,8 @@ Los que no tienen archivo aparecen como «Pendiente de publicar». Se suben en P
 
 ## Publicarlo
 
-1. Crea una base de datos Postgres (por ejemplo, Neon) y copia su dirección de conexión.
-2. Crea el sitio en Netlify con esta carpeta y define las variables que enumera `.env.example`.
-3. Usa una clave de administrador nueva, distinta de la local.
-4. Publica. Las tablas se crean solas en cada despliegue de producción.
+- **Servidor propio con Docker:** [despliegue/LEEME.md](despliegue/LEEME.md).
+- **Netlify:** crea una base Postgres, define las variables de `.env.example` y publica. Usa una clave de administrador distinta de la local. Las tablas se crean solas en cada despliegue de producción.
 
 ## Movimiento e iconos
 

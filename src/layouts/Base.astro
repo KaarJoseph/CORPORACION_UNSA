@@ -16,6 +16,8 @@ const nombre = paginas[vista][l === 'en' ? 3 : 2];
 const titulo = vista === 'Inicio' ? t('Corporación UNSA: la cultura shuar renace', 'Corporación UNSA: Shuar culture is reborn') : `${nombre} | Corporación UNSA`;
 const cambio = ruta(vista === 'NoExiste' ? 'Inicio' : vista, otro);
 const abs = (r) => new URL(r, Astro.site).href;
+// Imagen que muestran WhatsApp y las redes. Si se cambia, usar un nombre de archivo nuevo: guardan la anterior.
+const tarjeta = vista === 'Kevin' ? '/tarjeta-kevin.jpg' : t('/tarjeta-unsa.jpg', '/tarjeta-unsa-en.jpg');
 const menu = Object.entries(paginas).filter(([, p]) => p[4]);
 ---
 <!doctype html>
@@ -27,7 +29,8 @@ const menu = Object.entries(paginas).filter(([, p]) => p[4]);
   <title>{titulo}</title><meta name="description" content={descripcion} />
   {oculta && <meta name="robots" content="noindex" />}
   {!oculta && <Fragment><link rel="canonical" href={abs(ruta(vista, l))} /><link rel="alternate" hreflang="es" href={abs(ruta(vista, 'es'))} /><link rel="alternate" hreflang="en" href={abs(ruta(vista, 'en'))} /></Fragment>}
-  <meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} /><meta property="og:image" content={abs('/compartir.jpg')} /><meta property="og:type" content="website" />
+  <meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} /><meta property="og:type" content="website" /><meta property="og:site_name" content="Corporación UNSA" /><meta property="og:url" content={abs(ruta(vista, l))} />
+  <meta property="og:image" content={abs(tarjeta)} /><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={titulo} /><meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/icono.png" /><meta name="theme-color" content="#1f5a21" />
 </head>
 <body>

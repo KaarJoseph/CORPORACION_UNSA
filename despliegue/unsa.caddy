@@ -1,0 +1,16 @@
+DOMINIO {
+	encode zstd gzip
+	request_body {
+		max_size 6500KB
+	}
+	header -Server
+	reverse_proxy unsa-web:8080 {
+		# Al actualizar, espera a la versión nueva en lugar de mostrar un error.
+		lb_try_duration 10s
+	}
+	handle_errors 502 503 504 {
+		header Content-Type "text/html; charset=utf-8"
+		header Retry-After 30
+		respond "<!doctype html><html lang=es><meta name=viewport content='width=device-width'><title>Corporación UNSA</title><body style='font:17px system-ui;display:grid;place-items:center;min-height:100vh;margin:0;background:#123a17;color:#fff;text-align:center'><div><h1>Volvemos en un momento</h1><p>Estamos actualizando el sitio. Inténtalo otra vez en un minuto.</p></div></body></html>" 503
+	}
+}

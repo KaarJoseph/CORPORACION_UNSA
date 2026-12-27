@@ -1,0 +1,7 @@
+# Propone cada semana las actualizaciones de seguridad. Nada se publica sin aceptar la propuesta.
+version: 2
+updates:
+  - { package-ecosystem: npm, directory: /, schedule: { interval: weekly }, groups: { npm: { patterns: ["*"] } } }
+  - { package-ecosystem: docker, directory: /, schedule: { interval: weekly } }
+  - { package-ecosystem: docker-compose, directory: /despliegue, schedule: { interval: weekly } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: weekly } }
