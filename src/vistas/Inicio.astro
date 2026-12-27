@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Ruta from '../componentes/Ruta.astro';
+import Apoyos from '../componentes/Apoyos.astro';
+import Publicacion from '../componentes/Publicacion.astro';
+import { publicaciones } from '../datos/noticias.mjs';
+import { areas, emprendimientos, foto, retrato, ruta, socios } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+// Versión de 36 px de la foto de portada: se ve al instante mientras llega la grande.
+const previa = 'data:image/webp;base64,UklGRlABAABXRUJQVlA4IEQBAABwBwCdASokABgAPsFQnksnpKKhqq348BgJYwC4qzAuAGliZtEM1UhHdJioNXMUuvIDA/0S6MyzGv+lU9y+JsS3QELckAD+2rdjnzd2ymIypT8H1PJi8QcQG9Oer2WXLjCkrw46MfA7jc4wSA+cndRohWf4PZsgveXhxnhNBHKdn4u+kEWxjrzTH53wR4/qArhWxAIdehRn4URPvrfPfLm/iqAGd52oQnLl+TkfGby8sQxm9FGI5rdf/ZHmaec8lOHFudix4OzCkM/PZVi51LU+RkaReU6SsJBvTQaPhzHPI+jDKmNN7/9Qj+KSkEI9S3j5Mz7aQEbJBs3/BircfTTD1PyhqS6RTEtagp9ASULcVafM3K2//NF6KjB6YJ4rVVlBudI/2G/X/NRW5ff6r6UEseQQUAf09rF7SCdad9MDSOrwAAA=';
+const tira = [['tejedora', 'Mujer shuar teje un collar en el bosque', 'Shuar woman weaving a necklace in the forest'], ['pesca', 'Pesca con lanza en el río', 'Spear fishing in the river'], ['mullos', 'Collar de semillas y tejido de mullos', 'Seed necklace and beadwork'], ['flauta', 'Música de flauta en el bosque', 'Flute music in the forest'], ['chicha', 'Preparación de chicha en una olla de barro', 'Preparing chicha in a clay pot'], ['pareja', 'Vestimenta shuar en el bosque', 'Shuar dress in the forest'], ['casa', 'Conversación en la casa tradicional', 'Conversation in the traditional house']];
+const planos = [['yusa', 'cinturon', '/logos/yusa-claro.svg', 1630, 981], ['bioshuar', 'huerta', '/logos/bioshuar-claro.svg', 590, 345], ['yaji', 'planta', '/logos/yaji.png', 700, 607, true]];
+---
+<Base l={l} vista="Inicio" descripcion={t('Organización shuar sin fines de lucro de Gualaquiza, Ecuador. Trabajamos en cultura, talento humano, emprendimiento y biodiversidad desde 2004.', 'A Shuar non-profit from Gualaquiza, Ecuador. Working in culture, education, enterprise and biodiversity since 2004.')}>
+  <section class="portada" style={`--previa: url(${previa})`}>
+    <Image src={foto('cuenco-bosque')} alt={t('Mujer shuar en el bosque, con collares de mullo y un cuenco tallado en las manos', 'Shuar woman in the forest, wearing bead necklaces and holding a carved bowl')} widths={[900, 1400, 2200]} sizes="(max-width: 760px) 300vw, 100vw" loading="eager" fetchpriority="high" decoding="sync" />
+    <div class="ancho"><div class="frase">
+      <h1>{t('La cultura shuar renace', 'Shuar culture is reborn')}</h1>
+      <p>{t('Somos una organización shuar sin fines de lucro. Desde 2004 trabajamos en Gualaquiza, en la Amazonía de Ecuador.', 'We are a Shuar non-profit organisation. Since 2004 we have worked in Gualaquiza, in the Ecuadorian Amazon.')}</p>
+      <div class="acciones"><a class="boton oro" href={ruta('Donar', l)}>{t('Donar', 'Donate')}</a><a class="boton linea" href={ruta('Nosotros', l)}>{t('Conocer nuestra historia', 'Read our story')}</a></div>
+    </div></div>
+  </section>
+  <section class="enhebrada">
+    <div class="ancho">
+      <h2>{t('Cuatro áreas, un mismo hilo', 'Four areas, one thread')}</h2>
+      <div class="cadena">
+        <svg class="fijo" viewBox="0 0 604 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 126 L82 122 M164 100 C182 26 236 14 284 80 M408 90 L448 86" /></svg>
+        <svg class="movil" viewBox="0 0 340 470" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M95 48 C120 20 150 40 172 80 M210 135 C180 190 90 150 75 192 M140 290 C150 330 150 330 162 345" /></svg>
+        {areas.map((a) => <a class="cuenta" href={`${ruta('Trabajo', l)}#${a.id}`}><Image src={foto(a.foto)} alt="" width={680} height={680} fit="cover" loading="lazy" style={`object-position:${a.pos};view-transition-name:area-${a.id}`} draggable="false" /><span>{t(a.es, a.en)}</span></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="ancho bloque dos">
+    <div>
+      <h2 class="lema"><span>{t('De la comunidad,', 'From the community,')}</span> <span>{t('para la comunidad', 'for the community')}</span></h2>
+      <p>{t('Tomás Unkuch y Verónica Saant, educadores shuar, crearon la Corporación junto a jóvenes de su pueblo. Querían acompañar su desarrollo sin perder el idioma, los saberes ni el bosque.', 'Tomás Unkuch and Verónica Saant, Shuar educators, founded the Corporation with young people from their community. They wanted to support its development without losing the language, the knowledge or the forest.')}</p>
+      <ul class="rostros" aria-label={t('Socios de UNSA', 'Members of UNSA')}>{socios.map((s) => <li>{s.foto ? <Image src={retrato(s.foto)} alt={s.nombre} width={140} height={140} /> : <span role="img" aria-label={s.nombre}>{s.nombre.split(' ').slice(0, 2).map((x) => x[0]).join('')}</span>}</li>)}</ul>
+      <p><a href={`${ruta('Nosotros', l)}#socios`}>{t('Conocer a los socios', 'Meet the members')}</a></p>
+    </div>
+    <figure class="descubre"><Image src={foto('grupo')} alt={t('Grupo de socios, artesanas y colaboradores de UNSA y YUSA junto a un árbol', 'Members, artisans and collaborators of UNSA and YUSA next to a tree')} widths={[480, 900, 1400]} sizes="(max-width: 820px) 92vw, 560px" /></figure>
+  </section>
+  <section class="arrieros"><div class="ancho bloque">
+    <div class="dos"><h2><span class="gran-numero">21</span> {t('emprendimientos, un solo camino', 'enterprises, one trail')}</h2>
+      <div><p>{t('Con PADF apoyamos la creación de la Asociación de Arrieros de Gualaquiza, que une turismo, productos locales e identidad shuar.', 'With PADF we supported the creation of the Gualaquiza Muleteers’ Association, which brings together tourism, local products and Shuar identity.')}</p><a class="boton oro" href={`${ruta('Emprendimientos', l)}#arrieros`}>{t('Conocer a los arrieros', 'Meet the muleteers')}</a></div></div>
+    <Ruta l={l} />
+  </div></section>
+  <section class="escena" aria-label={t('Emprendimientos', 'Enterprises')}><div class="fija">
+    {planos.map(([id, fondo, sello, w, h, negro]) => { const e = emprendimientos.find((x) => x.id === id); return <article class="plano"><div class="foto"><Image src={foto(fondo)} alt="" widths={[800, 1400, 2000]} sizes="100vw" /></div><div class="ancho texto"><h2 class="con-sello"><img class:list={['sello', negro && 'negro']} src={sello} width={w} height={h} alt={e.nombre} /></h2><p>{t(e.textoEs, e.textoEn)}</p><a href={`${ruta('Emprendimientos', l)}#${id}`}>{t(`Más sobre ${e.nombre}`, `More about ${e.nombre}`)}</a></div></article>; })}
+    <div class="avance" aria-hidden="true">{planos.map((_, i) => <i style={`--i:${i}`}></i>)}</div>
+  </div></section>
+  <section class="pelicula"><div class="ancho"><h2>{t('Así se vive UNSA', 'Life at UNSA')}</h2><a href={ruta('Galeria', l)}>{t('Ver toda la galería', 'See the full gallery')}</a></div>
+    <div class="rollo">{tira.map(([n, es, en]) => <Image src={foto(n)} alt={t(es, en)} height={860} loading="lazy" />)}</div></section>
+  <section class="recuerdo"><div class="ancho bloque">
+    <figure class="kevin-foto"><Image src={foto('kevin-cairo')} alt={t('Kevin, de traje, sonríe mientras conversa con estudiantes en un jardín de El Cairo', 'Kevin, in a suit, smiling as he talks with students in a garden in Cairo')} widths={[480, 800, 1200]} sizes="(max-width: 700px) 92vw, 620px" /></figure>
+    <div><p class="en-memoria">{t('En memoria', 'In memory')}</p><h2>Kevin Unkuch Saant</h2><p>{t('Socio, hijo y querido hermano. Llevó la voz del pueblo shuar hasta Egipto como diplomático del Ecuador.', 'Member, son and beloved brother. He carried the voice of the Shuar people to Egypt as a diplomat of Ecuador.')}</p><a href={ruta('Kevin', l)}>{t('Recordar a Kevin', 'Remember Kevin')}</a></div>
+  </div></section>
+  <Apoyos l={l} />
+  <section class="claro"><div class="ancho bloque"><div class="titulo-enlace"><h2>{t('UNSA en las redes', 'UNSA on social media')}</h2><a href={ruta('Noticias', l)}>{t('Ver todas las noticias', 'See all news')}</a></div><div class="publicaciones">{['cosmovision', 'yunkurak', 'selva', 'cacao'].map((n) => <Publicacion p={publicaciones.find((x) => x.img === n)} l={l} />)}</div></div></section>
+  <section class="invita"><div class="ancho bloque dos">
+    <div><h2>{t('Tu aporte hace crecer la siguiente cuenta', 'Your gift grows the next bead')}</h2><p>{t('Elige un monto y el área que quieres apoyar.', 'Choose an amount and the area you want to support.')}</p></div>
+    <div class="montos">{[[10, 62], [25, 78], [50, 96], [100, 116]].map(([n, s]) => <a class="monto-c" style={`--t:${s}px`} href={`${ruta('Donar', l)}?monto=${n}`} aria-label={t(`Donar ${n} dólares`, `Donate ${n} dollars`)}>${n}</a>)}</div>
+  </div></section>
+  <script>import '../scripts/cadena.js';</script>
+</Base>

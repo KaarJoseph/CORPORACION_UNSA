@@ -1,0 +1,12 @@
+---
+import Interno from '../layouts/Interno.astro';
+---
+<Interno titulo="Acceso del equipo"><main class="acceso"><a href="/"><img src="/logo.png" width="604" height="435" alt="Corporación UNSA, ir al sitio" /></a>
+  <h1>Acceso del equipo</h1>
+  <form id="acceso" novalidate><label class="campo"><span>Correo</span><input name="correo" type="email" autocomplete="username" /></label><label class="campo"><span>Clave</span><input name="clave" type="password" autocomplete="current-password" /></label><div><button>Entrar</button><p role="status" class="error"></p></div></form></main>
+  <script>
+    import { alEnviar, api } from '../scripts/util.js';
+    const f = document.getElementById('acceso');
+    alEnviar(f, async () => { await api('entrar', 'POST', Object.fromEntries(new FormData(f))); location.href = '/panel/'; });
+  </script>
+</Interno>

@@ -1,0 +1,15 @@
+.interno { font-size: 1.05rem; } .interno h1 { font-size: 1.9rem; } .interno h2 { font-size: 1.35rem; }
+.acceso { max-width: 420px; margin: 8vh auto; padding: 1.5rem; } .acceso img { width: 130px; margin-bottom: 2rem; } .acceso h1 { margin-bottom: 1.5rem; }
+.panel { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.panel aside { background: var(--hoja-honda); padding: 1.5rem 1rem; } .panel aside img { width: 90px; margin: 0 0 1.5rem .7rem; }
+.panel nav { display: grid; gap: .2rem; position: sticky; top: 1rem; } .panel nav a { color: #fff; text-decoration: none; padding: .6rem .8rem; border-radius: 6px; font-family: var(--titulo); }
+.panel nav a:hover { background: rgb(255 255 255 / .12); } .panel nav a[aria-current] { background: #fff; color: var(--hoja-honda); }
+.panel main { padding: 2rem clamp(1rem, 3vw, 2.5rem); outline: none; } .interno button { font-size: 1rem; padding: .55rem 1.1rem; }
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+.tabla { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--linea); vertical-align: top; } th { font-family: var(--titulo); font-weight: 600; white-space: nowrap; } td small { color: var(--suave); display: block; font-size: .95rem; }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem; margin: 2rem 0; padding: 0; } .cifras a { text-decoration: none; color: inherit; border-top: 4px solid var(--hoja); padding-top: .8rem; } .cifras b { display: block; font: 700 2rem/1.2 var(--titulo); }
+.sello { background: var(--claro); border-radius: 99px; padding: .15rem .7rem; white-space: nowrap; } .sello.espera { background: var(--oro-claro); }
+dialog { border: 0; border-radius: 10px; padding: 1.6rem; width: min(720px, 94vw); } dialog::backdrop { background: rgb(18 58 23 / .6); } dialog h2 { margin-bottom: 1.2rem; }
+.peligro { background: transparent; color: var(--rojo); border-color: var(--rojo); } .peligro:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+@media (max-width: 760px) { .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .panel aside { min-width: 0; } .panel aside img { display: none; } .panel nav { display: flex; overflow-x: auto; position: static; } .panel aside { padding: .6rem; } }
+.panel nav a { display: flex; align-items: center; gap: .7rem; white-space: nowrap; }

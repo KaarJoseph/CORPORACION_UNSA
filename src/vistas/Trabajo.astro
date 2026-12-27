@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icono from '../componentes/Icono.astro';
+import { areas, enLaWeb, foto, ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Trabajo" descripcion={t('Las cuatro áreas de trabajo de la Corporación UNSA: cultura, talento humano, emprendimiento y biodiversidad.', 'Corporación UNSA’s four areas of work: culture, education, enterprise and biodiversity.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Cuatro áreas, un mismo hilo', 'Four areas, one thread')}</h1><p>{t('Todo programa o proyecto de la Corporación responde a una de estas líneas.', 'Every programme or project of the Corporation follows one of these lines.')}</p></div></div>
+  <div class="ancho bloque">{areas.map((a) => <section class="area" id={a.id}><Image src={foto(a.foto)} alt="" width={520} height={520} fit="cover" style={`object-position:${a.pos};view-transition-name:area-${a.id}`} /><div class="con-icono"><Icono nombre={a.icono} t={64} /><div><h2>{t(a.es, a.en)}</h2><p>{t(a.textoEs, a.textoEn)}</p><p class="sub">{t(a.subEs, a.subEn)}.</p>{a.id === 'emprendimiento' && <p><a href={ruta('Emprendimientos', l)}>{t('Ver los emprendimientos apoyados', 'See the enterprises we support')}</a></p>}</div></div></section>)}</div>
+  <section class="claro"><div class="ancho bloque dos arriba">
+    <div><h2>{t('Aliados y menciones', 'Partners and mentions')}</h2><ul class="obras">{enLaWeb.map(([n, u, es, en]) => <li><strong><a href={u}>{n}</a></strong><span></span><small>{t(es, en)}</small></li>)}</ul></div>
+    <div><h2>{t('Súmate', 'Get involved')}</h2><p>{t('Recibimos pasantes de colegios y universidades, y voluntarios que aprecien la cultura y la naturaleza. Las puertas están siempre abiertas.', 'We welcome interns from schools and universities, and volunteers who value culture and nature. Our doors are always open.')}</p><a class="boton" href={ruta('Contacto', l)}>{t('Escribir a UNSA', 'Write to UNSA')}</a></div>
+  </div></section>
+</Base>

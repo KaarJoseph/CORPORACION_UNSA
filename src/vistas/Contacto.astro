@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../componentes/Icono.astro';
+import { correo, redes, ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+const motivos = [['consulta', 'Una consulta', 'A question'], ['alianza', 'Una alianza o financiamiento', 'A partnership or funding'], ['voluntariado', 'Voluntariado', 'Volunteering'], ['pasantia', 'Una pasantía', 'An internship'], ['donacion', 'Mi donación', 'My donation']];
+---
+<Base l={l} vista="Contacto" descripcion={t('Escribe a la Corporación UNSA: alianzas, voluntariado, pasantías y consultas.', 'Write to Corporación UNSA: partnerships, volunteering, internships and questions.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Escríbenos', 'Write to us')}</h1></div></div>
+  <div class="ancho bloque donar">
+    <form id="contacto" novalidate>
+      <label class="campo"><span>{t('¿De qué quieres hablar?', 'What would you like to talk about?')}</span><select name="motivo">{motivos.map(([v, es, en]) => <option value={v}>{t(es, en)}</option>)}</select></label>
+      <div class="par"><label class="campo"><span>{t('Nombre', 'Name')}</span><input name="nombre" autocomplete="name" maxlength="120" /></label><label class="campo"><span>{t('Correo', 'Email')}</span><input name="correo" type="email" autocomplete="email" maxlength="160" /></label></div>
+      <label class="campo"><span>{t('Mensaje', 'Message')}</span><textarea name="texto" maxlength="3000"></textarea></label>
+      <label class="trampa" aria-hidden="true">Web<input name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+      <p class="ayuda">{t('Usamos tus datos solo para responderte.', 'We use your details only to reply.')} <a href={ruta('Privacidad', l)}>{t('Privacidad', 'Privacy')}</a></p>
+      <div><button>{t('Enviar mensaje', 'Send message')}</button><p role="status" class="error"></p></div>
+    </form>
+    <div><h2>{t('También estamos aquí', 'You can also find us here')}</h2><div class="con-icono" style="margin-top:1.5rem"><Icono nombre="carta" /><p><a href={`mailto:${correo}`}>{correo}</a><br />{redes.map(([n, u]) => <Fragment><a href={u}>{n}</a>{' '}</Fragment>)}</p></div><div class="con-icono"><Icono nombre="lugar" /><p>{t('Parroquia Bomboiza, cantón Gualaquiza, Morona Santiago, Ecuador', 'Bomboiza parish, Gualaquiza, Morona Santiago, Ecuador')}<br /><a href="https://www.google.com/maps/search/?api=1&query=Bomboiza+Gualaquiza+Ecuador">{t('Ver Bomboiza en el mapa', 'See Bomboiza on the map')}</a></p></div></div>
+  </div>
+  <script>import '../scripts/contacto.js';</script>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { correo } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+const partes = [
+  ['Qué datos guardamos', 'What we store', 'Al donar: nombre, correo, país, monto, destino y mensaje. Al escribirnos: nombre, correo y mensaje. No pedimos ni guardamos datos de tarjetas.', 'When you donate: name, email, country, amount, purpose and message. When you write to us: name, email and message. We never ask for or store card details.'],
+  ['Para qué los usamos', 'How we use it', 'Para gestionar tu donación, responderte y rendir cuentas. No vendemos tus datos ni los usamos para publicidad.', 'To manage your donation, reply to you and report on funds. We do not sell your data or use it for advertising.'],
+  ['Quién los ve', 'Who can see it', 'Solo el equipo autorizado de la Corporación. En la página de transparencia publicamos totales, nunca nombres ni correos.', 'Only the Corporation’s authorised team. The transparency page shows totals, never names or emails.'],
+  ['Cookies', 'Cookies', 'El sitio público no usa cookies de seguimiento. El acceso del equipo usa una cookie de sesión.', 'The public site uses no tracking cookies. Team sign-in uses one session cookie.'],
+];
+---
+<Base l={l} vista="Privacidad" descripcion={t('Cómo usa tus datos la Corporación UNSA.', 'How Corporación UNSA uses your data.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Privacidad', 'Privacy')}</h1></div></div>
+  <div class="ancho bloque">{partes.map(([es, en, a, b]) => <section style="margin-bottom:2rem"><h2>{t(es, en)}</h2><p style="margin-top:.7rem">{t(a, b)}</p></section>)}
+    <h2>{t('Tus derechos', 'Your rights')}</h2><p style="margin-top:.7rem">{t('Puedes pedir una copia, una corrección o el borrado de tus datos en', 'You can ask for a copy, a correction or deletion of your data at')} <a href={`mailto:${correo}`}>{correo}</a>.</p></div>
+</Base>

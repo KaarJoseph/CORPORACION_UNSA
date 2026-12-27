@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../componentes/Icono.astro';
+import { ejecutados } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Transparencia" descripcion={t('Expedientes legales, informes, estados financieros y donaciones recibidas por la Corporación UNSA.', 'Legal records, reports, financial statements and donations received by Corporación UNSA.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Cuentas claras', 'Open books')}</h1><p>{t('Aquí publicamos los documentos de la Corporación y lo que recibimos. Si algo aún no está disponible, lo decimos.', 'Here we publish the Corporation’s documents and what we receive. If something is not available yet, we say so.')}</p></div></div>
+  <div class="ancho bloque">
+    <h2>{t('Donaciones recibidas por este sitio', 'Donations received through this site')}</h2><p id="total" aria-live="polite">{t('Cargando…', 'Loading…')}</p>
+    <div id="expedientes" style="margin-top:3rem"></div>
+    <h2>{t('Proyectos ejecutados', 'Completed projects')}</h2>
+    <ul class="obras">{ejecutados.map((e) => <li><strong>{t(e.es, e.en)}</strong><span class="monto">${e.monto.toLocaleString('en-US')}</span><small>{t('Aporte:', 'Funded by:')} {e.de}</small></li>)}</ul>
+    <p class="ayuda">{t('Montos según el documento institucional de la Corporación.', 'Amounts according to the Corporation’s institutional document.')}</p>
+  </div>
+  <template id="i-documento"><Icono nombre="documento" t={34} /></template><template id="i-reloj"><Icono nombre="reloj" t={18} /></template>
+  <script>import '../scripts/transparencia.js';</script>
+</Base>

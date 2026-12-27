@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../componentes/Icono.astro';
+import { ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Donar" descripcion={t('Apoya la cultura shuar, la educación, el emprendimiento y la conservación con la Corporación UNSA.', 'Support Shuar culture, education, enterprise and conservation with Corporación UNSA.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Dona a la Corporación UNSA', 'Donate to Corporación UNSA')}</h1><p>{t('Desde Ecuador o desde cualquier país. Los montos son en dólares estadounidenses.', 'From Ecuador or any other country. Amounts are in US dollars.')}</p></div></div>
+  <div class="ancho bloque">
+    <p class="aviso" id="modo" role="status" hidden></p>
+    <noscript><p class="aviso">{t('Para donar aquí activa JavaScript en tu navegador.', 'Turn on JavaScript in your browser to donate here.')}</p></noscript>
+    <div class="donar">
+      <form id="donar" novalidate data-recibo={ruta('Comprobante', l)}>
+        <fieldset><legend>{t('Monto', 'Amount')}</legend><div class="montos">{[[10, 74], [25, 90], [50, 106], [100, 124]].map(([n, s]) => <label class="monto-c" style={`--t:${s}px`}><input type="radio" name="fijo" value={n} />${n}</label>)}</div><div class="tira" id="tira" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <i style={`--i:${i};--c:var(--${['rojo', 'azul', 'turquesa', 'oro', 'hoja'][i % 5]})`}></i>)}</div></fieldset>
+        <label class="campo"><span>{t('Otro monto (USD)', 'Other amount (USD)')}</span><input name="monto" inputmode="decimal" maxlength="8" /></label>
+        <fieldset><legend>{t('¿Qué quieres apoyar?', 'What would you like to support?')}</legend><div id="destinos">{t('Cargando…', 'Loading…')}</div></fieldset>
+        <div class="par"><label class="campo"><span>{t('Nombre', 'Name')}</span><input name="nombre" autocomplete="name" maxlength="120" /></label><label class="campo"><span>{t('Correo', 'Email')}</span><input name="correo" type="email" autocomplete="email" maxlength="160" /></label></div>
+        <label class="campo"><span>{t('País', 'Country')}</span><input name="pais" autocomplete="country-name" maxlength="80" /></label>
+        <label class="campo"><span>{t('Mensaje (opcional)', 'Message (optional)')}</span><textarea name="mensaje" maxlength="500"></textarea></label>
+        <label class="marcar"><input type="checkbox" name="anonima" /><span>{t('No mencionen mi nombre en agradecimientos', 'Do not mention my name in acknowledgements')}</span></label>
+        <label class="marcar"><input type="checkbox" name="acepta" /><span>{t('Acepto que UNSA use mis datos para gestionar esta donación.', 'I agree that UNSA may use my details to manage this donation.')} <a href={ruta('Privacidad', l)}>{t('Privacidad', 'Privacy')}</a></span></label>
+        <label class="trampa" aria-hidden="true">Web<input name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+        <div><button>{t('Continuar', 'Continue')}</button><p role="status" class="error"></p></div>
+      </form>
+      <aside><h2 style="margin-bottom:1.5rem">{t('Qué pasa después', 'What happens next')}</h2>
+        <div class="con-icono"><Icono nombre="recibo" /><p>{t('Recibes un código y un comprobante con enlace propio. Guárdalo para seguir el estado de tu donación.', 'You get a code and a receipt with its own link. Keep it to follow your donation.')}</p></div>
+        <div class="con-icono"><Icono nombre="escudo" /><p>{t('Este sitio nunca te pide el número de tu tarjeta.', 'This site never asks for your card number.')}</p></div>
+        <div class="con-icono"><Icono nombre="ojo" /><p><a href={ruta('Transparencia', l)}>{t('Ver expedientes y donaciones recibidas', 'See records and donations received')}</a></p></div></aside>
+    </div>
+  </div>
+  <script>import '../scripts/donar.js';</script>
+</Base>

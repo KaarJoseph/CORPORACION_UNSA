@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { retrato, ruta } from '../datos/sitio.mjs';
+const { s, l, corto = false } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+const iniciales = s.nombre.split(' ').slice(0, 2).map((x) => x[0]).join('');
+---
+<li class="socio" id={corto ? undefined : s.id}>
+  <div class="retrato">{s.foto ? <Image src={retrato(s.foto)} alt={t(`Retrato de ${s.nombre}`, `Portrait of ${s.nombre}`)} widths={[240, 480]} sizes="220px" /> : <span aria-hidden="true">{iniciales}</span>}
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.500" pathLength="26" /></svg></div>
+  <div><h3>{corto ? <a href={`${s.url}#${s.id}`}>{s.nombre}</a> : s.memoria ? <a href={ruta('Kevin', l)}>{s.nombre}</a> : s.nombre}</h3><p class="cargo">{t(s.es, s.en)}</p>{!corto && s.bioEs && <p>{t(s.bioEs, s.bioEn)}</p>}</div>
+</li>

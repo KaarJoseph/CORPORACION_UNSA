@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/red-hat-display/wght.css';
+import '@fontsource-variable/red-hat-text/wght.css';
+import letraTitulo from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
+import letraTexto from '@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2?url';
+import '../estilos/sitio.css';
+import '../estilos/movimiento.css';
+import '../estilos/marca.css';
+import '../estilos/texturas.css';
+import Icono from '../componentes/Icono.astro';
+import { correo, paginas, redes, ruta } from '../datos/sitio.mjs';
+const { l, vista, descripcion, oculta = false } = Astro.props;
+const t = (es, en) => (l === 'en' ? en : es);
+const otro = l === 'en' ? 'es' : 'en';
+const nombre = paginas[vista][l === 'en' ? 3 : 2];
+const titulo = vista === 'Inicio' ? t('Corporación UNSA: la cultura shuar renace', 'Corporación UNSA: Shuar culture is reborn') : `${nombre} | Corporación UNSA`;
+const cambio = ruta(vista === 'NoExiste' ? 'Inicio' : vista, otro);
+const abs = (r) => new URL(r, Astro.site).href;
+const menu = Object.entries(paginas).filter(([, p]) => p[4]);
+---
+<!doctype html>
+<html lang={l}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script is:inline src="/arranque.js"></script>
+  {[letraTitulo, letraTexto].map((u) => <link rel="preload" href={u} as="font" type="font/woff2" crossorigin />)}
+  <title>{titulo}</title><meta name="description" content={descripcion} />
+  {oculta && <meta name="robots" content="noindex" />}
+  {!oculta && <Fragment><link rel="canonical" href={abs(ruta(vista, l))} /><link rel="alternate" hreflang="es" href={abs(ruta(vista, 'es'))} /><link rel="alternate" hreflang="en" href={abs(ruta(vista, 'en'))} /></Fragment>}
+  <meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} /><meta property="og:image" content={abs('/compartir.jpg')} /><meta property="og:type" content="website" />
+  <link rel="icon" href="/icono.png" /><meta name="theme-color" content="#1f5a21" />
+</head>
+<body>
+  <a class="saltar" href="#contenido">{t('Ir al contenido', 'Skip to content')}</a>
+  <header class="cabecera">
+    <div class="institucional"><div class="ancho">
+      <span class="lugar"><Icono nombre="lugar" t={18} />{t('Bomboiza, Gualaquiza, Amazonía de Ecuador', 'Bomboiza, Gualaquiza, Ecuadorian Amazon')}</span>
+      <div>{redes.map(([n, u]) => <a href={u} rel="noopener">{n}</a>)}<a href={`mailto:${correo}`}>{correo}</a>
+        <span class="idiomas">{l === 'es' ? <b>Español</b> : <a href={cambio} hreflang="es" lang="es" data-idioma>Español</a>} / {l === 'en' ? <b>English</b> : <a href={cambio} hreflang="en" lang="en" data-idioma>English</a>}</span></div>
+    </div></div>
+    <div class="principal"><div class="ancho">
+      <a class="marca" href={ruta('Inicio', l)}><img src="/logo.png" width="604" height="435" alt={t('Corporación UNSA, inicio', 'Corporación UNSA, home')} /></a>
+      <button class="abrir" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>{t('Menú', 'Menu')}</button>
+      <nav id="menu" aria-label={t('Principal', 'Main')}>
+        <span class="hebra" aria-hidden="true"></span><span class="cuentita" aria-hidden="true"></span>
+        {menu.map(([v, p], i) => <a href={ruta(v, l)} style={`--n:${i}`} aria-current={v === vista ? 'page' : undefined}>{p[l === 'en' ? 3 : 2]}</a>)}
+        <a class="solo-movil" href={cambio} hreflang={otro} lang={otro} style="--n:7" data-idioma>{t('English', 'Español')}</a>
+        <a class="boton" href={ruta('Donar', l)} style="--n:8"><Icono nombre="manos" t={22} />{t('Donar', 'Donate')}</a>
+      </nav>
+    </div></div>
+  </header>
+  <main id="contenido"><slot /></main>
+  <footer class="pie">
+    <div class="ancho">
+      <img src="/logo-blanco.png" width="604" height="435" alt="Corporación UNSA" loading="lazy" />
+      <p>{t('Organización shuar sin fines de lucro. Parroquia Bomboiza, Gualaquiza, Morona Santiago, Ecuador.', 'A Shuar non-profit organisation. Bomboiza, Gualaquiza, Morona Santiago, Ecuador.')}<br /><a href={`mailto:${correo}`}>{correo}</a></p>
+      <ul>{redes.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul>
+      <ul><li><a href={ruta('Transparencia', l)}>{t('Expedientes', 'Public records')}</a></li><li><a href={ruta('Privacidad', l)}>{t('Privacidad', 'Privacy')}</a></li><li><a href="/acceso/">{t('Acceso del equipo', 'Team sign-in')}</a></li></ul>
+    </div>
+    <div class="ancho firma"><p>© {new Date().getFullYear()} Corporación UNSA</p><span>{t('Desarrollo tecnológico', 'Technology by')} <img class="nantar" src="/logos/nantar-logo-claro.svg" width="799" height="100" alt="Nantar Tech" loading="lazy" /></span></div>
+  </footer>
+  <script>import '../scripts/base.js'; import '../scripts/movimiento.js';</script>
+</body>
+</html>

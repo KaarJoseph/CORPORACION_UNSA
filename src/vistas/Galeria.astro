@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { foto } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+const fotos = [
+  ['tejedora', 'Tejido de un collar en el bosque', 'Weaving a necklace in the forest'], ['mullos', 'Collar de semillas y tejido de mullos', 'Seed necklace and beadwork'], ['pesca', 'Pesca con lanza en el río', 'Spear fishing in the river'], ['cuenco-bosque', 'Mujer con collares de mullo y un cuenco tallado', 'Woman with bead necklaces holding a carved bowl'], ['grupo', 'Encuentro de socios y artesanas', 'Gathering of members and artisans'], ['lanza', 'Joven con lanza de chonta', 'Young man with a chonta palm spear'],
+  ['manos', 'Manos que tejen', 'Weaving hands'], ['rio', 'Vestimenta y tejidos junto al río', 'Dress and beadwork by the river'], ['flauta', 'Música de flauta en el bosque', 'Flute music in the forest'], ['artesana', 'Artesana de YUSA', 'YUSA artisan'], ['pareja', 'Vestimenta shuar en el bosque', 'Shuar dress in the forest'], ['huerta', 'En la huerta', 'In the garden'],
+  ['recolecta', 'Recolección de semillas', 'Gathering seeds'], ['casa', 'Conversación en la casa tradicional', 'Conversation in the traditional house'], ['cordillera', 'La cordillera desde Gualaquiza', 'The mountains from Gualaquiza'], ['dona-veronica', 'Verónica Saant', 'Verónica Saant'], ['maritza', 'Maritza Kajekai, emprendedora de Yaji', 'Maritza Kajekai, the entrepreneur behind Yaji'], ['valle', 'Valle amazónico', 'Amazonian valley'],
+  ['anfitriones', 'Tomás Unkuch y Verónica Saant, fundadores', 'Tomás Unkuch and Verónica Saant, founders'], ['chicha', 'Trabajo con vasija de barro', 'Working with a clay pot'], ['academico', 'Recorrido con visitantes', 'Walk with visitors'],
+  ['cinturon', 'Cinturón tejido con semillas', 'Belt woven with seeds'], ['casa-origen', 'Casa tradicional', 'Traditional house'], ['dosel', 'Bosque amazónico', 'Amazonian forest'], ['abuelo', 'Tomás Unkuch', 'Tomás Unkuch'], ['planta', 'Hojas del bosque', 'Forest leaves'],
+];
+---
+<Base l={l} vista="Galeria" descripcion={t('Fotografías de la Corporación UNSA: cultura shuar, talleres, artesanías y naturaleza en Gualaquiza.', 'Photographs from Corporación UNSA: Shuar culture, workshops, crafts and nature in Gualaquiza.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Galería', 'Gallery')}</h1><p>{t('Fotos del archivo de UNSA, BioShuar y YUSA.', 'Photos from the UNSA, BioShuar and YUSA archives.')}</p></div></div>
+  <div class="ancho bloque galeria" id="galeria">{fotos.map(([n, es, en]) => <figure><Image src={foto(n)} alt={t(es, en)} widths={[400, 800]} sizes="(max-width: 620px) 92vw, 390px" /><figcaption>{t(es, en)}</figcaption></figure>)}</div>
+  <script>import '../scripts/galeria.js';</script>
+</Base>

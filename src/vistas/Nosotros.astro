@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Socio from '../componentes/Socio.astro';
+import { foto, historia, socios } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Nosotros" descripcion={t('Historia, fundadores, misión y visión de la Corporación UNSA, organización shuar de Bomboiza, Gualaquiza.', 'History, founders, mission and vision of Corporación UNSA, a Shuar organisation from Bomboiza, Gualaquiza.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Una familia de educadores al servicio de su pueblo', 'A family of educators serving their people')}</h1><p>{t('La mejor enseñanza se da con ejemplo. Con esa idea nació la Corporación UNSA.', 'The best teaching is by example. Corporación UNSA was born from that idea.')}</p></div></div>
+  <section class="ancho bloque dos">
+    <figure><Image src={foto('anfitriones')} alt={t('Tomás Unkuch y Verónica Saant sentados en el bosque con vestimenta shuar', 'Tomás Unkuch and Verónica Saant sitting in the forest in Shuar dress')} widths={[480, 900, 1400]} sizes="(max-width: 820px) 92vw, 560px" /><figcaption>Tomás Unkuch {t('y', 'and')} Verónica Saant</figcaption></figure>
+    <div><h2>{t('Los fundadores', 'The founders')}</h2>
+      <h3>Tomás Unkuch Ipiak</h3><p>{t('Educador, dirigente social e investigador de la cosmovisión shuar. Fue profesor de Pedagogía Intercultural en el Instituto de Bomboiza y dirigió su Departamento de Práctica Docente.', 'Educator, community leader and researcher of the Shuar worldview. He taught Intercultural Pedagogy at the Bomboiza Institute and headed its Teaching Practice Department.')}</p>
+      <h3>Verónica Saant Marian</h3><p>{t('Educadora y artesana, licenciada en Ciencias de la Educación. Impulsa la participación de mujeres, niños y jóvenes.', 'Educator and artisan with a degree in Education. She champions the participation of women, children and young people.')}</p></div>
+  </section>
+  <section class="ancho bloque" id="socios" style="padding-top:0"><h2>{t('Los socios', 'The members')}</h2>
+    <ul class="socios lista">{socios.map((s) => <Socio s={s} l={l} />)}</ul>
+    <p class="nota-fuente">{t('Perfiles tomados del documento institucional de 2020. La directiva vigente se publicará en Transparencia.', 'Profiles taken from the 2020 institutional document. The current board will be published under Transparency.')}</p></section>
+  <section class="claro"><div class="ancho bloque dos arriba">
+    <div><h2>{t('Misión', 'Mission')}</h2><p>{t('Promover en la ciudadanía la profesionalización, el emprendimiento y la innovación, vinculados a la cultura, el talento humano y la biodiversidad, con inclusión y equidad, para mejorar la calidad de vida, revitalizar la identidad cultural y proteger el ambiente.', 'To promote professional training, enterprise and innovation, linked to culture, human talent and biodiversity, with inclusion and equity, in order to improve quality of life, revitalise cultural identity and protect the environment.')}</p></div>
+    <div><h2>{t('Visión', 'Vision')}</h2><p>{t('Ser una organización social eficiente que aliente el emprendimiento y la innovación, y desarrolle las capacidades de la ciudadanía para ejercer sus derechos y construir la sociedad del Buen Vivir.', 'To be an effective social organisation that encourages enterprise and innovation, and builds people’s capacity to exercise their rights and create a society of Buen Vivir (good living).')}</p></div>
+  </div></section>
+  <section class="ancho bloque dos arriba">
+    <div><h2>{t('Nuestra historia', 'Our history')}</h2>
+      <ol class="historia">{historia.map(([a, es, en, tes, ten, u]) => <li><b>{a}</b><div><h3>{t(es, en)}</h3><p>{t(tes, ten)} {u && <a href={u}>{t('Ver fuente', 'See source')}</a>}</p></div></li>)}</ol></div>
+    <figure><Image src={foto('casa-origen')} alt={t('Casa tradicional shuar de madera y techo de palma', 'Traditional Shuar house of wood with a palm roof')} width={507} height={334} /><figcaption>{t('Aquí nació UNSA. Foto del archivo de la Corporación.', 'Where UNSA was born. Photo from the Corporation’s archive.')}</figcaption></figure>
+  </section>
+</Base>

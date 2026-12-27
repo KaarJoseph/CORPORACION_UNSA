@@ -1,0 +1,11 @@
+---
+import { apoyos } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<section class="apoyos"><div class="ancho bloque">
+  <h2>{t('Quienes caminan con nosotros', 'Those who walk with us')}</h2>
+  <div class="aliado"><img src="/logos/nantar-logo.svg" width="799" height="100" alt="Nantar Tech" loading="lazy" />
+    <div><h3>{t('Aliado tecnológico', 'Technology partner')}</h3><p>{t('Nantar Tech, empresa ecuatoriana de ingeniería de software, acompaña a UNSA y desarrolla sus plataformas digitales: BioShuar, YUSA y este sitio.', 'Nantar Tech, an Ecuadorian software engineering company, supports UNSA and develops its digital platforms: BioShuar, YUSA and this website.')}</p></div></div>
+  <h3>{t('Han financiado o acompañado proyectos', 'They have funded or supported projects')}</h3>
+  <ul class="nombres">{apoyos.map(([n, es, en, u]) => <li><strong>{u ? <a href={u}>{n}</a> : n}</strong><span>{t(es, en)}</span></li>)}</ul>
+</div></section>

@@ -1,0 +1,6 @@
+---
+import Interno from '../layouts/Interno.astro';
+import Icono from '../componentes/Icono.astro';
+const iconos = {'resumen': 'casa', 'donaciones': 'moneda', 'mensajes': 'carta', 'documentos': 'documento', 'noticias': 'noticia', 'fotos': 'foto', 'destinos': 'manos', 'ajustes': 'control', 'clave': 'llave', 'salir': 'salir'};
+---
+<Interno titulo="Panel"><div class="panel"><aside><a href="/"><img src="/logo-blanco.png" width="604" height="435" alt="Ver el sitio de UNSA" /></a><nav id="secciones" aria-label="Panel"></nav></aside><main id="vista" tabindex="-1"><h1>Panel</h1><p>Cargando…</p></main></div><dialog id="ficha"></dialog>{Object.entries(iconos).map(([k, n]) => <template id={`i-${k}`}><Icono nombre={n} t={24} /></template>)}<script>import '../scripts/movimiento.js'; import '../scripts/panel.js';</script></Interno>

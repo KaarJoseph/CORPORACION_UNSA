@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="NoExiste" oculta descripcion=""><div class="ancho bloque"><h1>{t('Esta página no existe', 'This page does not exist')}</h1><p style="margin-top:1rem">{t('Quizá cambió de dirección.', 'It may have moved.')}</p><a class="boton" href={ruta('Inicio', l)}>{t('Ir al inicio', 'Go to home')}</a></div></Base>

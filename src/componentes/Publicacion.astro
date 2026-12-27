@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+import { fechaLarga, portada } from '../datos/noticias.mjs';
+const { p, l, nivel: N = 'h3' } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<a class="publicacion" href={p.url}><span class="tapa"><Image src={portada(p.img)} alt="" width={360} height={640} /></span><time datetime={p.fecha}>{fechaLarga(p.fecha, l)}</time><N>{t(p.es, p.en)}</N><p>{t(p.textoEs, p.textoEn)}</p><span class="origen">{t(`${p.cuenta} en ${p.red}`, `${p.cuenta} on ${p.red}`)}</span></a>

@@ -1,0 +1,13 @@
+---
+// Un camino de montaña con 21 cuentas: una por cada emprendimiento de la asociación.
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+const colores = ['--oro', '--oro', '--rojo', '--oro', '--blanco', '--turquesa', '--oro'];
+const hacer = (W, H, x0, y0, baja, ola, r) => {
+  const p = (u) => [x0 + u * (W - 2 * x0), y0 + baja * u + ola * Math.sin(u * 13) * (1 - u * .45)].map((n) => +n.toFixed(1));
+  return { W, H, r, camino: `M${Array.from({ length: 80 }, (_, i) => p(i / 79).join(' ')).join('L')}`, cuentas: Array.from({ length: 21 }, (_, i) => p(i / 20)) };
+};
+const mapas = [['ancha', hacer(1200, 330, 40, 90, 140, 42, 15)], ['angosta', hacer(340, 230, 14, 70, 90, 26, 6.6)]];
+---
+{mapas.map(([c, m]) => <svg class={`ruta ${c}`} viewBox={`0 0 ${m.W} ${m.H}`} role="img" aria-label={t('Veintiuna cuentas unidas por un camino', 'Twenty-one beads joined by a trail')}>
+  <path d={m.camino} pathLength="1" />{m.cuentas.map(([x, y], i) => <circle cx={x} cy={y} r={m.r} style={`fill:var(${colores[i % 7]});--i:${i}`} />)}
+</svg>)}

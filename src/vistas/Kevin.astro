@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { foto, ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+// Datos contados por Kevin en la entrevista guardada en el Drive de UNSA (docs/privado/kevin-entrevista.md)
+const pasos = [
+  ['Bomboiza', t('Estudió en el instituto donde enseñaban sus padres.', 'He studied at the institute where his parents taught.')],
+  [t('Loja, 2000 a 2004', 'Loja, 2000 to 2004'), t('Se formó como contador público auditor.', 'He trained as a public accountant and auditor.')],
+  ['Zamora, 2005', t('Comenzó su vida profesional.', 'He began his professional life.')],
+  [t('Sucúa, 2006 a 2008', 'Sucúa, 2006 to 2008'), t('Llevó las finanzas de la educación radiofónica shuar.', 'He managed the finances of Shuar radio education.')],
+  [t('UNSA, hacia 2010', 'UNSA, around 2010'), t('Fue tesorero de la Corporación.', 'He was the Corporation’s treasurer.')],
+  [t('El Cairo, 2015 a 2018', 'Cairo, 2015 to 2018'), t('Tercer secretario, cónsul y agregado cultural de la Embajada del Ecuador.', 'Third secretary, consul and cultural attaché at the Embassy of Ecuador.')],
+];
+const embajada = 'https://www.facebook.com/embajadadelecuadorenegipto/posts/';
+const fuentes = [
+  [`${embajada}898575070325277/`, t('Embajada del Ecuador en Egipto, crónica de la charla, 2018', 'Embassy of Ecuador in Egypt, report on the talk, 2018')],
+  [`${embajada}1229818653867582/`, t('Embajada del Ecuador en Egipto, circular del embajador, 2019', 'Embassy of Ecuador in Egypt, ambassador’s circular, 2019')],
+  ['https://cultura.cervantes.es/elcairo/es/charla-con-d.-kevin-unkuch/119611', t('Instituto Cervantes de El Cairo, 2018', 'Instituto Cervantes in Cairo, 2018')],
+  ['https://riocenepa.wixsite.com/uefmrc/single-post/2019/07/15/kevin-unkuch', t('Colegio Río Cenepa de Gualaquiza, 2019', 'Río Cenepa school in Gualaquiza, 2019')],
+];
+---
+<Base l={l} vista="Kevin" descripcion={t('En memoria de Kevin Unkuch Saant, socio de la Corporación UNSA.', 'In memory of Kevin Unkuch Saant, member of Corporación UNSA.')}>
+  <section class="recuerdo pagina"><div class="ancho bloque">
+    <figure class="kevin-foto"><Image src={foto('kevin-cairo')} alt={t('Kevin, de traje, sonríe mientras conversa con estudiantes en un jardín de El Cairo', 'Kevin, in a suit, smiling as he talks with students in a garden in Cairo')} widths={[480, 800, 1200]} sizes="(max-width: 700px) 92vw, 620px" loading="eager" /><figcaption>{t('Con estudiantes en El Cairo, 2018', 'With students in Cairo, 2018')}</figcaption></figure>
+    <div><p class="en-memoria">{t('En memoria', 'In memory')}</p><h1>Kevin Unkuch Saant</h1><p>{t('Diplomático shuar y socio de UNSA. Hijo de Tomás y Verónica, y querido hermano.', 'Shuar diplomat and member of UNSA. Son of Tomás and Verónica, and beloved brother.')}</p><p>{t('Partió el', 'He passed away on')} <time datetime="2019-07-13">{t('13 de julio de 2019', '13 July 2019')}</time>.</p></div>
+  </div></section>
+  <section class="ancho bloque dos arriba">
+    <div><h2>{t('De Bomboiza a El Cairo', 'From Bomboiza to Cairo')}</h2>
+      <ol class="trayecto">{pasos.map(([c, x]) => <li><h3>{c}</h3><p>{x}</p></li>)}</ol></div>
+    <div class="charla"><figure><Image src={foto('kevin-charla')} alt={t('Kevin habla ante el micrófono junto a una pantalla con su nombre; sobre la mesa hay una corona tawasap', 'Kevin speaks into a microphone beside a screen showing his name; a tawasap crown rests on the table')} widths={[480, 900, 1400]} sizes="(max-width: 820px) 92vw, 560px" /><figcaption>{t('Instituto Cervantes de El Cairo, 21 de marzo de 2018', 'Instituto Cervantes in Cairo, 21 March 2018')}</figcaption></figure>
+      <h3>{t('La cultura shuar, contada en Egipto', 'Shuar culture, told in Egypt')}</h3>
+      <p>{t('Kevin presentó a estudiantes egipcios los pueblos indígenas del Ecuador. Llevó la corona tawasap, donó libros sobre el pueblo shuar y compartió guayusa.', 'Kevin introduced Egyptian students to Ecuador’s Indigenous peoples. He brought the tawasap crown, donated books about the Shuar people and shared guayusa.')}</p>
+      <p>{t('El embajador Rafael Veintimilla lo recordó por su amabilidad y su servicio a los ecuatorianos más vulnerables.', 'Ambassador Rafael Veintimilla remembered him for his kindness and his service to the most vulnerable Ecuadorians.')}</p></div>
+  </section>
+  <section class="voz-kevin"><Image src={foto('tejido')} alt="" widths={[800, 1800]} sizes="100vw" />
+    <div class="ancho bloque"><blockquote><p>{t('«Aquellos pueblos que sostienen lo suyo, que aman lo suyo, que innovan en el tiempo lo suyo, son aquellos que crecen».', '“The peoples who uphold what is theirs, who love what is theirs, who renew it over time, are the ones who grow.”')}</p></blockquote>
+      <p>{t('Kevin, en una entrevista con una antropóloga, hacia 2010', 'Kevin, in an interview with an anthropologist, around 2010. Translated from Spanish')}</p></div>
+  </section>
+  <section class="ancho bloque"><h2>{t('Comparte un recuerdo', 'Share a memory')}</h2><p>{t('Si caminaste junto a Kevin, escríbenos. El equipo de la Corporación leerá tu mensaje.', 'If you walked alongside Kevin, write to us. The Corporation’s team will read your message.')}</p>
+    <a class="boton" href={ruta('Contacto', l)}>{t('Escribir un recuerdo', 'Write a memory')}</a>
+    <p class="fuentes">{t('Fuentes:', 'Sources:')} {fuentes.map(([u, n], i) => <>{i > 0 && '; '}<a href={u} rel="noopener">{n}</a></>)}. {t('Entrevista a Kevin, archivo de UNSA. Fotos: Embajada del Ecuador en Egipto.', 'Interview with Kevin, UNSA archive. Photos: Embassy of Ecuador in Egypt.')}</p></section>
+</Base>

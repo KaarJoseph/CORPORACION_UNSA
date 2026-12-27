@@ -1,0 +1,47 @@
+/* Texturas propias. Son máscaras: el color sale siempre de la paleta. Ver docs/IDENTIDAD.md antes de usarlas en otro sitio. */
+.enhebrada, .arrieros, .cabeza, .pie, .recuerdo { position: relative; isolation: isolate; }
+
+/* Portada: tejido de mullos que se enciende cerca del cursor */
+.enhebrada::before, .enhebrada::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-composite: source-in; mask-composite: intersect; }
+.enhebrada::before { background: #fff; opacity: .1; --luz: linear-gradient(200deg, #000 5%, transparent 62%); -webkit-mask-image: url(/texturas/mullos.svg), var(--luz); mask-image: url(/texturas/mullos.svg), var(--luz); }
+.enhebrada::after { background: var(--oro); opacity: 0; --luz: radial-gradient(circle 230px at var(--mx, 50%) var(--my, 50%), #000, transparent); -webkit-mask-image: url(/texturas/mullos.svg), var(--luz); mask-image: url(/texturas/mullos.svg), var(--luz); }
+.enhebrada.con-luz::after { opacity: .26; }
+
+/* Arrieros: relieve real entre Sígsig y Gualaquiza, curvas cada 200 m */
+.arrieros { overflow: clip; }
+.arrieros::before { content: ''; position: absolute; inset: -12% 0; z-index: -1; pointer-events: none; background: var(--brote); opacity: .5; --luz: linear-gradient(90deg, rgb(0 0 0 / .3), #000 60%); -webkit-mask: url(/texturas/relieve.svg) center / cover, var(--luz); mask: url(/texturas/relieve.svg) center / cover, var(--luz); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* Encabezados interiores: el mismo relieve, apenas visible y lejos del texto */
+.cabeza { overflow: clip; }
+.cabeza::before { content: ''; position: absolute; inset: 0 0 0 45%; z-index: -1; pointer-events: none; background: var(--hoja); opacity: .3; --luz: linear-gradient(90deg, transparent, #000 75%); -webkit-mask: url(/texturas/relieve.svg) 70% 40% / 1300px, var(--luz); mask: url(/texturas/relieve.svg) 70% 40% / 1300px, var(--luz); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* Pie: franja tejida */
+.pie { padding-top: calc(3rem + 30px); }
+.pie::before { content: ''; position: absolute; inset: 0 0 auto; height: 30px; background: var(--hoja-honda) url(/texturas/franja.svg) center top / 96px 30px repeat-x; }
+
+/* El 21 está hecho de mullos */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gran-numero { color: transparent; background: radial-gradient(circle, var(--oro-vivo) 0 2.6px, var(--oro) 3.4px, color-mix(in srgb, var(--oro) 65%, var(--oro-tinta)) 4.3px) 0 0 / 8px 8px; -webkit-background-clip: text; background-clip: text; }
+}
+
+/* Kevin: solo una luz suave detrás de la foto */
+.recuerdo { background: radial-gradient(circle 620px at 22% 50%, var(--hoja), transparent) var(--hoja-honda); }
+
+/* La voz de Kevin: tejido real de semillas, fotografiado por UNSA */
+.voz-kevin { position: relative; isolation: isolate; overflow: clip; background: var(--hoja-honda); color: #fff; }
+.voz-kevin > img { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; z-index: -2; }
+.voz-kevin::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--hoja-honda) 43%, color-mix(in srgb, var(--hoja-honda) 45%, transparent) 62%, transparent 85%); }
+.voz-kevin blockquote { margin: 0; padding: 0; border: 0; } .voz-kevin blockquote p { font: 700 clamp(1.65rem, 3.1vw, 2.7rem)/1.22 var(--titulo); letter-spacing: -.015em; max-width: 21ch; margin: 0; text-wrap: balance; } .voz-kevin .bloque > p { margin: 1.4rem 0 0; max-width: 40ch; }
+@media (max-width: 700px) { .voz-kevin .bloque { padding-bottom: 13rem; } .voz-kevin > img { top: auto; width: 100%; height: 60%; } .voz-kevin::before { background: linear-gradient(var(--hoja-honda) 58%, color-mix(in srgb, var(--hoja-honda) 10%, transparent)); } }
+
+::selection { background: var(--oro); color: var(--tinta); }
+.empresa figure, .descubre, .galeria .ampliar { position: relative; }
+.empresa figure::after { content: ''; position: absolute; inset: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(18 58 23 / .16); pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .enhebrada::after { transition: opacity .6s; }
+  @supports (animation-timeline: view()) { .arrieros::before { animation: deriva linear both; animation-timeline: view(); } @keyframes deriva { from { transform: translateY(-5%); } to { transform: translateY(5%); } } }
+}
+@media (max-width: 700px) { .cabeza::before { opacity: .16; inset-inline-start: 20%; } .arrieros::before { opacity: .45; } .recuerdo { background: radial-gradient(circle 380px at 35% 26%, var(--hoja), transparent) var(--hoja-honda); } }
+@media (forced-colors: active) { .gran-numero { color: CanvasText; background: none; } }
+@media print { .enhebrada::before, .arrieros::before, .cabeza::before, .pie::before { display: none; } }

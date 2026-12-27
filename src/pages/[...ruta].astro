@@ -1,0 +1,13 @@
+---
+import { paginas } from '../datos/sitio.mjs';
+const vistas = import.meta.glob('../vistas/*.astro', { eager: true });
+export function getStaticPaths() {
+  return Object.entries(paginas).flatMap(([vista, [es, en]]) => [
+    ...(vista === 'NoExiste' ? [] : [{ params: { ruta: es || undefined }, props: { vista, l: 'es' } }]),
+    { params: { ruta: en }, props: { vista, l: 'en' } },
+  ]);
+}
+const { vista, l } = Astro.props;
+const Vista = vistas[`../vistas/${vista}.astro`].default;
+---
+<Vista l={l} />

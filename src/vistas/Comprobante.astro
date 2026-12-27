@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta } from '../datos/sitio.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Comprobante" oculta descripcion={t('Estado de tu donación.', 'Your donation status.')}>
+  <div class="ancho bloque"><div class="recibo" id="recibo" aria-live="polite" data-donar={ruta('Donar', l)}><h1>{t('Buscando tu donación…', 'Finding your donation…')}</h1></div></div>
+  <script>import '../scripts/comprobante.js';</script>
+</Base>

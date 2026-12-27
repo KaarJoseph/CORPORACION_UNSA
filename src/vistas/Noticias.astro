@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Publicacion from '../componentes/Publicacion.astro';
+import { foto } from '../datos/sitio.mjs';
+import { cuentas, fechaLarga, portada, publicaciones, videos } from '../datos/noticias.mjs';
+const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
+---
+<Base l={l} vista="Noticias" descripcion={t('Noticias, videos y actividades de la Corporación UNSA, BioShuar y YUSA.', 'News, videos and activities from Corporación UNSA, BioShuar and YUSA.')}>
+  <div class="cabeza"><div class="ancho"><h1>{t('Noticias', 'News')}</h1><p>{t('Lo que UNSA, BioShuar y YUSA comparten desde Gualaquiza.', 'What UNSA, BioShuar and YUSA share from Gualaquiza.')}</p></div></div>
+  <section class="ancho bloque" id="avisos" hidden><h2>{t('Avisos de la Corporación', 'Announcements from the Corporation')}</h2><div class="notas" id="notas"></div></section>
+  <section class="ancho bloque destacada">
+    <a class="principal-nota" href="https://www.instagram.com/bio_shuar/reel/DeaafCGuFXr/">
+      <Image src={foto('casa')} alt={t('Verónica Saant conversa con una joven en la casa tradicional', 'Verónica Saant talks with a young woman in the traditional house')} widths={[480, 800, 1048]} sizes="(max-width: 900px) 92vw, 680px" loading="eager" />
+      <time datetime="2026-10-12">{fechaLarga('2026-10-12', l)}</time><h2>{t('Una conversación con mamá Verónica', 'A conversation with mamá Verónica')}</h2><p>{t('Verónica Saant cuenta qué siente al crear contenido y transmitir sus conocimientos.', 'Verónica Saant shares how it feels to create content and pass on her knowledge.')}</p><span class="origen">{t('BioShuar en Instagram', 'BioShuar on Instagram')}</span>
+    </a>
+    <div><h2>{t('Síguenos', 'Follow us')}</h2>
+      <ul class="cuentas">{cuentas.map(([n, usuario, url, es, en, red]) => <li><a href={url}><strong>{t(`${n} en ${red}`, `${n} on ${red}`)}</strong><span>{usuario}</span></a><p>{t(es, en)}</p></li>)}</ul></div>
+  </section>
+  <section class="claro"><div class="ancho bloque"><h2>{t('Publicaciones recientes', 'Recent posts')}</h2><div class="publicaciones">{publicaciones.map((p) => <Publicacion p={p} l={l} />)}</div></div></section>
+  <section class="ancho bloque"><h2>{t('Del archivo de YouTube', 'From the YouTube archive')}</h2>
+    <div class="videos">{videos.map(([f, img, v, es, en]) => <a class="publicacion" href={`https://www.youtube.com/watch?v=${v}`}><span class="tapa"><Image src={portada(img)} alt="" widths={[360, 720]} sizes="(max-width: 700px) 92vw, 380px" /></span><time datetime={f}>{fechaLarga(f, l)}</time><h3>{t(es, en)}</h3></a>)}</div></section>
+  <script>import '../scripts/noticias.js';</script>
+</Base>
