@@ -114,7 +114,7 @@ textarea { min-height: 7rem; resize: vertical; } input[type=checkbox], input[typ
 .marcar { display: flex; gap: .7rem; align-items: flex-start; } .par { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; } @media (max-width: 560px) { .par { grid-template-columns: 1fr; } }
 .destino { padding: .9rem 0; border-top: 1px solid var(--linea); } .destino p { margin: 0; color: var(--suave); }
 .error { color: var(--rojo); font-weight: 600; margin: .4rem 0 0; } [aria-invalid=true] { border-color: var(--rojo) !important; }
-.aviso { background: var(--oro-claro); border-left: 6px solid var(--oro); padding: 1rem 1.2rem; margin: 0 0 2rem; max-width: none; } .trampa { position: absolute; left: -9999px; }
+.aviso { background: var(--oro-claro); border-left: 6px solid var(--oro); padding: 1rem 1.2rem; margin: 0 0 2rem; max-width: none; } .sin-servicio { display: grid; gap: 1rem; justify-items: start; padding: 2rem; } .sin-servicio .boton { overflow-wrap: anywhere; } .trampa { position: absolute; left: -9999px; }
 .donar { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; } @media (max-width: 860px) { .donar { grid-template-columns: 1fr; } }
 .recibo { max-width: 640px; } .recibo dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; margin: 1.5rem 0; } .recibo dt { color: var(--suave); } .recibo dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 @media print { .cabecera, .pie, .acciones, .saltar { display: none !important; } }

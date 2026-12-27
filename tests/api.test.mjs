@@ -89,3 +89,8 @@ test('cambiar la clave cierra las otras sesiones', async () => {
   assert.equal((await llamar('GET', 'panel/resumen', null, { galleta: dueno })).estado, 401);
   assert.equal((await llamar('GET', 'panel/resumen', null, { galleta: r.cab.get('set-cookie').split(';')[0] })).estado, 200);
 });
+test('avisa si la base responde o no', async () => {
+  assert.equal((await llamar('GET', 'salud')).estado, 200);
+  const registro = console.error; console.error = () => {}; usarBase({ q: async () => { throw new Error('sin base'); } });
+  try { assert.equal((await llamar('GET', 'salud')).estado, 500); } finally { usarBase(base); console.error = registro; }
+});

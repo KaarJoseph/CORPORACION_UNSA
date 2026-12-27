@@ -1,4 +1,4 @@
-import { alEnviar, api, de, en, h, t, usd } from './util.js';
+import { alEnviar, api, de, en, h, siNoHayServicio, t, usd } from './util.js';
 const form = document.getElementById('donar'), modo = document.getElementById('modo'), caja = document.getElementById('destinos');
 const cuentas = [...document.querySelectorAll('#tira i')];
 const marcar = (n) => {
@@ -17,6 +17,8 @@ api('donar').then((d) => {
   caja.replaceChildren(...d.destinos.map((x, i) => h('label', { class: 'marcar destino' }, h('input', { type: 'radio', name: 'destino', value: String(x.id), checked: i === 0 }),
     h('span', {}, h('strong', {}, de(x, 'titulo')), h('p', {}, de(x, 'texto')), x.meta && h('p', {}, t(`${usd(x.recaudado)} de ${usd(x.meta)}`, `${usd(x.recaudado)} of ${usd(x.meta)}`))))));
 }).catch((e) => { caja.textContent = e.message; });
+const zona = document.getElementById('zona');
+siNoHayServicio(zona, zona.dataset.correo, t('Las donaciones en línea aún no están abiertas', 'Online donations are not open yet'), t('Si quieres apoyar a la Corporación UNSA, escríbenos a este correo.', 'If you would like to support Corporación UNSA, write to us at this address.'));
 
 alEnviar(form, async () => {
   const f = Object.fromEntries(new FormData(form));

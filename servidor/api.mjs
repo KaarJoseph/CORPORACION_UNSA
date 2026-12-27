@@ -158,6 +158,7 @@ async function guardar(q, tipo, id, d) {
 // ---------- rutas públicas ----------
 async function publico(req, ruta, q, tx, ip) {
   const m = req.method;
+  if (m === 'GET' && ruta === 'salud') { await q('SELECT 1 AS x'); return json({ ok: true }); }
   if (m === 'GET' && ruta === 'donar') {
     const a = await ajustes(q);
     return json({ modo: a.modo, destinos: await q(`SELECT id, titulo_es, titulo_en, texto_es, texto_en, meta::float8 AS meta,

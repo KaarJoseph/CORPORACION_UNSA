@@ -37,3 +37,9 @@ export function alEnviar(form, fn) {
     } finally { boton.disabled = false; }
   });
 }
+
+/** Si los formularios no pueden guardar nada, cambia `zona` por un aviso con el correo. Vuelve solo cuando la conexión funciona. */
+export async function siNoHayServicio(zona, correo, titulo, texto) {
+  if (await fetch('/api/salud', { cache: 'no-store' }).then((r) => r.ok, () => false)) return;
+  zona.replaceChildren(h('div', { class: 'aviso sin-servicio', role: 'status' }, h('h2', {}, titulo), h('p', {}, texto), h('a', { class: 'boton', href: `mailto:${correo}` }, correo)));
+}

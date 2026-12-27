@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icono from '../componentes/Icono.astro';
-import { ruta } from '../datos/sitio.mjs';
+import { correo, ruta } from '../datos/sitio.mjs';
 const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
 ---
 <Base l={l} vista="Donar" descripcion={t('Apoya la cultura shuar, la educación, el emprendimiento y la conservación con la Corporación UNSA.', 'Support Shuar culture, education, enterprise and conservation with Corporación UNSA.')}>
@@ -9,7 +9,7 @@ const { l } = Astro.props; const t = (es, en) => (l === 'en' ? en : es);
   <div class="ancho bloque">
     <p class="aviso" id="modo" role="status" hidden></p>
     <noscript><p class="aviso">{t('Para donar aquí activa JavaScript en tu navegador.', 'Turn on JavaScript in your browser to donate here.')}</p></noscript>
-    <div class="donar">
+    <div class="donar" id="zona" data-correo={correo}>
       <form id="donar" novalidate data-recibo={ruta('Comprobante', l)}>
         <fieldset><legend>{t('Monto', 'Amount')}</legend><div class="montos">{[[10, 74], [25, 90], [50, 106], [100, 124]].map(([n, s]) => <label class="monto-c" style={`--t:${s}px`}><input type="radio" name="fijo" value={n} />${n}</label>)}</div><div class="tira" id="tira" aria-hidden="true">{Array.from({ length: 20 }, (_, i) => <i style={`--i:${i};--c:var(--${['rojo', 'azul', 'turquesa', 'oro', 'hoja'][i % 5]})`}></i>)}</div></fieldset>
         <label class="campo"><span>{t('Otro monto (USD)', 'Other amount (USD)')}</span><input name="monto" inputmode="decimal" maxlength="8" /></label>
